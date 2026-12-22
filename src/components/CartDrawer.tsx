@@ -110,7 +110,7 @@ export function CartDrawer({
             className="relative z-10 w-full max-w-md bg-cream text-cream-ink h-full flex flex-col border-l border-gold/35"
           >
             {/* Header */}
-            <div className="px-6 py-5 border-b border-gold/30 flex items-center justify-between bg-cream-soft">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-gold/30 flex items-center justify-between bg-cream-soft">
               <div className="flex items-center gap-3">
                 <ShoppingBag className="w-4 h-4 text-gold-dark stroke-[1.8]" />
                 <h2 className="font-serif text-2xl text-olive font-medium">
@@ -128,7 +128,7 @@ export function CartDrawer({
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto px-6 py-5">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
                   <div className="w-14 h-14 border border-gold/40 flex items-center justify-center text-gold-dark mb-5">
@@ -287,7 +287,7 @@ export function CartDrawer({
 
             {/* Footer Total & WhatsApp CTA */}
             {items.length > 0 && (
-              <div className="px-6 py-5 border-t border-gold/35 bg-cream-soft space-y-4">
+              <div className="px-4 sm:px-6 py-4 sm:py-5 border-t border-gold/35 bg-cream-soft space-y-4">
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs uppercase tracking-editorial text-cream-muted">
                     Total

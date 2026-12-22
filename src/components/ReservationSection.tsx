@@ -58,10 +58,10 @@ export function ReservationSection() {
   return (
     <section
       id="reservation"
-      className="relative bg-olive text-cream py-24 sm:py-32 border-t border-gold/20"
+      className="relative bg-olive text-cream py-16 sm:py-24 lg:py-32 border-t border-gold/20"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Editorial Info Column */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -77,16 +77,16 @@ export function ReservationSection() {
               </span>
             </div>
 
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal text-cream leading-[1.08]">
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-normal text-cream leading-[1.1] sm:leading-[1.08]">
               Réserver votre <span className="italic text-gold">table</span>
             </h2>
 
-            <p className="mt-6 text-sm sm:text-base text-cream/75 font-light leading-relaxed">
+            <p className="mt-4 sm:mt-6 text-[13.5px] sm:text-base text-cream/75 font-light leading-relaxed">
               Offrez-vous une parenthèse hors du temps. Complétez votre demande ci-contre : notre
               équipe vous confirme immédiatement votre table par WhatsApp.
             </p>
 
-            <div className="my-10 h-px bg-gold/25" />
+            <div className="my-8 sm:my-10 h-px bg-gold/25" />
 
             <div className="space-y-6 text-sm">
               <div className="flex items-start gap-4">
@@ -130,7 +130,7 @@ export function ReservationSection() {
                   </span>
                   <ul className="space-y-1.5 text-xs text-cream/75 font-light">
                     {RESTAURANT.hours.map((row) => (
-                      <li key={row.label} className="flex justify-between gap-4 border-b border-gold/10 pb-1">
+                      <li key={row.label} className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 border-b border-gold/10 pb-1.5">
                         <span>{row.label}</span>
                         <span className="text-cream/90">{row.value}</span>
                       </li>
@@ -151,9 +151,9 @@ export function ReservationSection() {
           >
             <form
               onSubmit={handleSubmit}
-              className="border border-gold/30 bg-olive-surface/80 p-7 sm:p-10 lg:p-12 space-y-6"
+              className="border border-gold/30 bg-olive-surface/80 p-5 sm:p-10 lg:p-12 space-y-5 sm:space-y-6"
             >
-              <div className="grid sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                 <div>
                   <label
                     htmlFor="res-name"
@@ -191,7 +191,7 @@ export function ReservationSection() {
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                 <div>
                   <label
                     htmlFor="res-guests"
@@ -226,7 +226,7 @@ export function ReservationSection() {
                     required
                     value={form.dateTime}
                     onChange={(e) => setForm((prev) => ({ ...prev, dateTime: e.target.value }))}
-                    className="w-full px-4 py-3 text-sm bg-olive/70 border border-gold/25 text-cream focus:outline-none focus:border-gold transition-colors"
+                    className="w-full min-w-0 px-4 py-3 text-sm bg-olive/70 border border-gold/25 text-cream focus:outline-none focus:border-gold transition-colors"
                   />
                 </div>
               </div>

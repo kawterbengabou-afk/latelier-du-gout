@@ -26,31 +26,45 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
           scrolled
             ? 'bg-olive/95 backdrop-blur-md border-b border-gold/25 py-3'
-            : 'bg-olive/20 backdrop-blur-sm border-b border-gold/10 py-5'
+            : 'bg-olive/20 backdrop-blur-sm border-b border-gold/10 py-3.5 sm:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2.5 sm:gap-4">
           {/* Logo & Brand */}
           <a
             href="#accueil"
-            className="flex items-center gap-3.5 group focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group focus:outline-none"
             aria-label={RESTAURANT.name}
           >
-            <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-full overflow-hidden border border-gold/40 bg-olive-deep shrink-0 transition-transform duration-500 group-hover:scale-105">
+            <div className="relative h-9 w-9 sm:h-11 sm:w-11 rounded-full overflow-hidden border border-gold/40 bg-olive-deep shrink-0 transition-transform duration-500 group-hover:scale-105">
               <img
                 src={RESTAURANT.images.logo}
                 alt={`Logo ${RESTAURANT.name}`}
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-serif text-xl sm:text-2xl tracking-[0.06em] text-cream font-medium">
+            <div className="flex flex-col leading-none min-w-0">
+              <span className="font-serif text-lg sm:text-2xl tracking-[0.04em] sm:tracking-[0.06em] text-cream font-medium truncate">
                 {RESTAURANT.name}
               </span>
               <span className="text-[10px] uppercase tracking-editorial text-gold/90 mt-1 hidden sm:block">
@@ -73,12 +87,12 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={onOpenCart}
               aria-label="Ouvrir le panier"
-              className="relative flex items-center gap-2.5 px-3.5 sm:px-4 py-2 border border-gold/40 bg-olive-deep/40 hover:bg-gold hover:text-olive text-cream transition-all duration-300 group"
+              className="relative flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-2 border border-gold/40 bg-olive-deep/40 hover:bg-gold hover:text-olive text-cream transition-all duration-300 group"
             >
               <ShoppingBag className="w-4 h-4 stroke-[1.6] text-gold group-hover:text-olive transition-colors" />
               <span className="hidden sm:inline text-xs uppercase tracking-refined font-medium">
@@ -119,10 +133,10 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 md:hidden bg-olive-deep/90 backdrop-blur-md flex flex-col"
+            className="fixed inset-0 z-50 md:hidden bg-olive-deep/95 backdrop-blur-md flex flex-col overflow-y-auto"
           >
-            <div className="flex items-center justify-between px-6 py-5 border-b border-gold/25">
-              <span className="font-serif text-2xl tracking-[0.06em] text-cream">
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-gold/25">
+              <span className="font-serif text-xl sm:text-2xl tracking-[0.05em] text-cream truncate">
                 {RESTAURANT.name}
               </span>
               <button

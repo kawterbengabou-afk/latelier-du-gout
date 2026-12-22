@@ -27,11 +27,11 @@ export function StorySection() {
   return (
     <section
       id="histoire"
-      className="relative bg-cream text-cream-ink py-24 sm:py-32 overflow-hidden"
+      className="relative bg-cream text-cream-ink py-16 sm:py-24 lg:py-32 overflow-hidden"
     >
       {/* Subtle architectural top rule */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Editorial Photo Column */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
@@ -74,28 +74,28 @@ export function StorySection() {
               </span>
             </div>
 
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.6rem] font-normal text-olive leading-[1.08]">
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.6rem] font-normal text-olive leading-[1.1] sm:leading-[1.08]">
               L’exigence du goût,{' '}
               <span className="italic text-gold-dark">l’élégance</span> en héritage
             </h2>
 
-            <p className="mt-7 text-sm sm:text-base text-cream-muted leading-[1.85] font-light max-w-2xl">
+            <p className="mt-5 sm:mt-7 text-[13.5px] sm:text-base text-cream-muted leading-[1.8] sm:leading-[1.85] font-light max-w-2xl">
               Pensé comme un atelier culinaire contemporain, <strong className="font-medium text-olive">L’Atelier du Goût</strong> célèbre
               le temps long, la justesse des cuissons et la pureté des saveurs. Chaque assiette est
               composée comme une œuvre éphémère, équilibrant textures, sauces réduites et produits
               d’exception.
             </p>
 
-            <p className="mt-4 text-sm sm:text-base text-cream-muted leading-[1.85] font-light max-w-2xl">
+            <p className="mt-4 text-[13.5px] sm:text-base text-cream-muted leading-[1.8] sm:leading-[1.85] font-light max-w-2xl">
               Que ce soit pour un déjeuner d’affaires, un dîner en tête-à-tête ou une livraison
               raffinée à domicile, notre équipe cultive une hospitalité sincère et discrète.
             </p>
 
             {/* Thin gold divider */}
-            <div className="my-10 h-px bg-gold/30" />
+            <div className="my-8 sm:my-10 h-px bg-gold/30" />
 
             {/* 3 Key Highlights */}
-            <div className="grid sm:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
               {HIGHLIGHTS.map((item, idx) => {
                 const Icon = item.icon;
                 return (

@@ -8,10 +8,11 @@
     color: #f4efe6;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #1e2a1f;
   }
 
@@ -59,6 +60,15 @@
   .subtle-grain {
     background-image: radial-gradient(rgba(197, 160, 89, 0.04) 1px, transparent 0);
     background-size: 24px 24px;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

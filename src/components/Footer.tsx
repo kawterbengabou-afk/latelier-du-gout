@@ -6,8 +6,8 @@ export function Footer() {
 
   return (
     <footer className="bg-olive-deep text-cream border-t border-gold/25">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <a href="#accueil" className="inline-flex items-center gap-3.5 group">
@@ -121,7 +121,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-14 pt-8 border-t border-gold/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-cream/50 tracking-wider">
+        <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-gold/15 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-[11px] text-cream/50 tracking-wider">
           <p>© {year} {RESTAURANT.name}. Tous droits réservés.</p>
           <p>{RESTAURANT.city}</p>
         </div>

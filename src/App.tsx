@@ -67,10 +67,10 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-olive text-cream flex flex-col">
+      <div className="min-h-screen w-full overflow-x-clip bg-olive text-cream flex flex-col">
         <Navbar cartCount={cartCount} onOpenCart={() => setIsCartOpen(true)} />
 
-        <main className="flex-1">
+        <main className="flex-1 w-full">
           <Hero />
           <StorySection />
           <MenuSection onAddToCart={handleAddToCart} />
